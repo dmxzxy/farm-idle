@@ -89,7 +89,6 @@ export const WITHER_MULTIPLIER_NO_FARMHOUSE = 2.0;
 export const ORDER_GOLD_MULTIPLIER    = 1.2;  // normal orders pay ×1.2 market value
 export const ORDER_ELITE_MULTIPLIER   = 1.5;
 export const ORDER_URGENT_MULTIPLIER  = 2.5;
-export const DAILY_PRESTIGE_CEILING   = 1000;
 
 // Rebirth bonuses (per rebirth, permanent)
 export const REBIRTH_PRODUCTION_BONUS      = 0.15;  // +15% per rebirth

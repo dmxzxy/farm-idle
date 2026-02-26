@@ -19,7 +19,9 @@ export default function HUD() {
     setActiveView: s.setActiveView,
   }));
 
-  const prestigePct = Math.min(100, (player.prestige / player.prestigeToNextLevel) * 100);
+  const prestigePct = player.prestigeToNextLevel > 0
+    ? Math.min(100, (player.prestige / player.prestigeToNextLevel) * 100)
+    : 0;
   const inventoryUsed = Object.values(farm.inventory.items).reduce((a, b) => a + b, 0);
   const pendingOrders = farm.activeOrders.filter(o => !o.completed && !o.failed).length;
 

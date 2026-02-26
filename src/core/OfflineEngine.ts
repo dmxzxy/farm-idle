@@ -25,7 +25,7 @@ function offlineEfficiency(offlineMinutes: number, extraOfflineBonus: number): n
   // Sigmoid: 1 / (1 + e^(k * (t - T)))   → gives ~0.5 at t=T
   const sigmoid = 1 / (1 + Math.exp(k * (offlineMinutes - T)));
   // Scale so efficiency is MAX at t≈0 and MIN floor
-  const raw = MIN_OFFLINE_EFFICIENCY + (MAX_OFFLINE_EFFICIENCY - MIN_OFFLINE_EFFICIENCY) * (sigmoid / 0.5) * 0.5;
+  const raw = MIN_OFFLINE_EFFICIENCY + (MAX_OFFLINE_EFFICIENCY - MIN_OFFLINE_EFFICIENCY) * sigmoid;
   return Math.min(MAX_OFFLINE_EFFICIENCY, Math.max(MIN_OFFLINE_EFFICIENCY, raw + extraOfflineBonus));
 }
 

@@ -41,7 +41,7 @@ export default function StatsView() {
         <div className="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
           <div
             className="h-full bg-purple-500 transition-all"
-            style={{ width: `${Math.min(100, (player.prestige / toNext) * 100)}%` }}
+            style={{ width: `${toNext > 0 ? Math.min(100, (player.prestige / toNext) * 100) : 0}%` }}
           />
         </div>
         <p className="text-xs text-gray-500 mt-1">下一级需要 {formatNumber(Math.max(0, toNext - player.prestige))} 声望</p>
