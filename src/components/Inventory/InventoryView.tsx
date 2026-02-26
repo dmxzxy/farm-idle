@@ -32,8 +32,8 @@ export default function InventoryView() {
       {/* Storage bar */}
       <div className="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
         <div
-          className={`h-full transition-all ${usedSlots / capacity > 0.9 ? 'bg-red-500' : 'bg-blue-500'}`}
-          style={{ width: `${Math.min(100, (usedSlots / capacity) * 100)}%` }}
+          className={`h-full transition-all ${capacity > 0 && usedSlots / capacity > 0.9 ? 'bg-red-500' : 'bg-blue-500'}`}
+          style={{ width: `${capacity > 0 ? Math.min(100, (usedSlots / capacity) * 100) : 0}%` }}
         />
       </div>
 

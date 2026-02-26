@@ -32,6 +32,7 @@ import {
 // ── Helpers ──────────────────────────────────────────────────────────
 
 export function prestigeRequired(level: number): number {
+  if (level <= 0) return 1; // guard: avoid returning 0 which causes division-by-zero
   return Math.floor(PRESTIGE_BASE * Math.pow(level, PRESTIGE_EXP) + PRESTIGE_LINEAR * level);
 }
 
@@ -331,7 +332,10 @@ export function collectFinishedJobs(
   nowMs: number
 ): { newBuilding: BuildingState; newItems: Record<string, number>; collected: Array<{ recipeId: string; qty: number }> } {
   const bState = state.farm.buildings.find(b => b.id === buildingId);
-  if (!bState) return { newBuilding: bState!, newItems: state.farm.inventory.items, collected: [] };
+  if (!bState) {
+    const fallback: BuildingState = { id: buildingId, level: 0, processingQueue: [] };
+    return { newBuilding: fallback, newItems: state.farm.inventory.items, collected: [] };
+  }
 
   const config = BUILDING_MAP.get(buildingId);
   const lvlConfig = config?.levels.find(l => l.level === bState.level);

@@ -498,6 +498,7 @@ export const useGameStore = create<GameStore>()(
 
         set(prev => ({
           tick: prev.tick + 1,
+          lastSaveAt: nowMs,
           player: {
             ...prev.player,
             clientTime: nowMs,
@@ -518,7 +519,7 @@ export const useGameStore = create<GameStore>()(
         player: state.player,
         farm: state.farm,
         version: state.version,
-        lastSaveAt: Date.now(),
+        lastSaveAt: state.lastSaveAt,
       }),
       onRehydrateStorage: () => (state) => {
         if (!state) return;

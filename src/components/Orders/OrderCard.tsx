@@ -73,7 +73,7 @@ export default function OrderCard({ order }: Props) {
       {/* Requirements */}
       <div className="space-y-1 mb-3">
         {progress.map(req => {
-          const pct = Math.min(100, (req.have / req.qty) * 100);
+          const pct = req.qty > 0 ? Math.min(100, (req.have / req.qty) * 100) : 0;
           const isMet = req.have >= req.qty;
           return (
             <div key={req.itemId}>
